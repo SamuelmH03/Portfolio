@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Portfolio</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+	<style>
+		:root {
+		  --madera: #24160e;
+		  --madera-clara: #5b3b22;
+		  --rojo: #9e2f1d;
+		  --tinta: #2b170b;
+		  --oro: #e0ae4f;
+		  /* pergamino envejecido con los bordes tostados */
+		  --pergamino:
+		    radial-gradient(circle at 8% 12%, rgba(140,52,20,0.45), transparent 22%),
+		    radial-gradient(circle at 96% 88%, rgba(140,52,20,0.5), transparent 26%),
+		    radial-gradient(circle at 88% 6%, rgba(110,60,20,0.3), transparent 18%),
+		    radial-gradient(circle at 4% 94%, rgba(90,40,10,0.4), transparent 20%),
+		    radial-gradient(ellipse at center, #f3e2bc 45%, #d9b57c 100%);
+		  --texto: #fff;
+		}
+
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+
+		body {
+		  background: #0b0b0d;
+		  color: var(--texto);
+		  font-family: "Oswald", sans-serif;
+		}
+
+		/* ---------- IMAGEN FIJA ---------- */
+		.fondo-fijo {
+		  position: fixed;
+		  inset: 0;
+		  z-index: -1;
+		  background: url("img/fondo.jpg") center / cover no-repeat;
+		}
+		.fondo-fijo::after {
+		  content: "";
+		  position: absolute;
+		  inset: 0;
+		  background: rgba(0, 0, 0, 0.45);
+		}
+
+		/* ---------- CABECERA ---------- */
+		.cabecera {
+		  position: fixed;
+		  top: 16px;
+		  left: 24px;
+		  right: 24px;
+		  z-index: 10;
+		  display: flex;
+		  justify-content: space-between;
+		  align-items: center;
+		  padding: 8px 28px 8px 12px;
+		  border-radius: 999px;              
+		  border: 1px solid transparent;
+		  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+		}
+		/* jQuery añade esta clase al salir del hero */
+		.cabecera.con-fondo {
+		  background: rgba(36, 22, 14, 0.85);
+		  -webkit-backdrop-filter: blur(10px);
+		  backdrop-filter: blur(10px);
+		  border-color: rgba(255, 255, 255, 0.3);
+		  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+		}
+
+		/* LOGO REDONDO Y MÁS GRANDE */
+		.logo img {
+		  width: 84px;
+		  height: 84px;
+		  border-radius: 50%;
+		  object-fit: cover;     
+		  border: 3px solid #fff;
+		  display: block;
+		  transition: width 0.3s, height 0.3s, transform 0.3s;
+		}
+		.logo:hover img { transform: scale(1.06); }
+
+		/* ---------- MENÚ ---------- */
+		.menu {
+		  display: flex;
+		  align-items: center;
+		  gap: 4px;
+		  font-size: 2rem;
+		  text-transform: uppercase;
+		  letter-spacing: 0.5px;
+		}
+		.menu a {
+		  color: #fff;
+		  text-decoration: none;
+		  padding: 2px 8px;
+		  border: 1px solid transparent;
+		  border-radius: 4px;
+		  transition: border-color 0.2s, color 0.2s;
+		}
+		.menu a:hover,
+		.menu a:focus-visible { border-color: #fff; outline: none; }
+		.menu a.activo { background: var(--rojo); border-color: var(--rojo); }
+		.barra { opacity: 0.9; }
+
+		/* ---------- HERO ---------- */
+		.hero {
+		  height: 100vh;
+		  display: flex;
+		  align-items: center;
+		  justify-content: center;
+		  padding: 0 4vw;
+		}
+		.titulo {
+		  display: flex;
+		  flex-wrap: wrap;
+		  justify-content: center;
+		  align-items: center;
+		  font-family: "Pirata One", serif;
+		  font-weight: 500;
+		  font-size: clamp(2rem, 5vw, 4.5rem);
+		  text-transform: uppercase;
+		}
+		.titulo span { padding: 0 0.6em; }
+		.titulo span + span { border-left: 4px solid var(--rojo); }
+
+		/* ---------- CONTENIDO ---------- */
+		.contenido {
+		  /* trama de puntos muy de fondo */
+		  background: radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px) 0 0 / 28px 28px, var(--madera);
+		  position: relative;
+		  overflow-x: clip;
+		}
+
+		/* Cada sección tiene su propio fondo a todo el ancho para diferenciarlas */
+		.contenido section::before {
+		  content: "";
+		  position: absolute;
+		  z-index: -1;
+		  top: 0;
+		  bottom: 0;
+		  left: 50%;
+		  width: 100vw;
+		  transform: translateX(-50%);
+		  pointer-events: none;
+		}
+		#trabajos::before {
+		  background: radial-gradient(ellipse at 90% 0%, rgba(224, 150, 60, 0.25), transparent 55%);
+		}
+		#sobre-mi::before { 
+		  background: radial-gradient(ellipse at 0% 50%, rgba(158, 47, 29, 0.2), transparent 50%), rgba(0, 0, 0, 0.22);
+		  border-top: 1px solid rgba(255, 255, 255, 0.12);
+		  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+		}
+		#experiencia::before { background: radial-gradient(ellipse at 100% 0%, rgba(224, 150, 60, 0.18), transparent 55%); }
+		#contacto::before {
+		  background: radial-gradient(ellipse at 100% 100%, rgba(224, 150, 60, 0.25), transparent 55%);
+		}
+		.contenido section {
+		  position: relative;
+		  isolation: isolate;
+		  min-height: 100vh;
+		  padding: 100px 48px 50px;
+		  max-width: 1300px;
+		  margin: 0 auto;
+		}
+		.contenido h2 {
+		  font-family: "Pirata One", serif;
+		  text-align: center;
+		  font-size: 5rem;
+		  letter-spacing: 0.2em;
+		  text-transform: uppercase;
+		  margin-bottom: 40px;
+		}
+		.contenido h2::after {        
+		  content: "";
+		  display: block;
+		  width: 90px;
+		  height: 4px;
+		  background: var(--rojo);
+		  margin: 10px auto 0;
+		}
+
+		/* ---------- WORK ---------- */
+		.filtros {
+		  display: flex;
+		  justify-content: center;
+		  gap: 12px;
+		  margin: 40px 0 28px;
+		  flex-wrap: wrap;
+		}
+		.filtros button {
+		  background: none;
+		  border: 1px solid rgba(255,255,255,0.4);
+		  color: #fff;
+		  font: inherit;
+		  font-size: 1.1rem;
+		  padding: 6px 18px;
+		  border-radius: 4px;
+		  cursor: pointer;
+		  transition: border-color 0.2s, background 0.2s;
+		}
+		.filtros button:hover { border-color: #fff; }
+		.filtros button.activo { background: var(--rojo); border-color: var(--rojo); }
+
+		/* Demo reel arriba, a todo el ancho */
+		.reel {
+		  display: flex;
+		  align-items: center;
+		  justify-content: center;
+		  width: 100%;
+		  aspect-ratio: 16 / 9;
+		  border: 6px solid #fff;
+		  border-radius: 15px;
+		  background: #000;
+		}
+
+		/* ---------- VENTANA DE PROYECTO ---------- */
+		.ventana {
+		  width: min(1100px, 94vw);
+		  max-height: 92vh;
+		  margin: auto;
+		  padding: 24px;
+		  color: #fff;
+		  background: var(--madera);
+		  border: 1px solid rgba(255,255,255,0.35);
+		  border-radius: 18px;
+		  overflow-y: auto;
+		}
+		.ventana::backdrop { background: rgba(0,0,0,0.85); }
+		.ventana[open] { animation: aparecer 0.25s ease-out; }
+		@keyframes aparecer { from { opacity: 0; transform: scale(0.96); } }
+		body.bloqueado { overflow: hidden; }
+		.ventana-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+		.ventana h3 { font-family: "Pirata One", serif; font-size: 2.2rem; font-weight: 500; line-height: 1.1; text-transform: uppercase; }
+		.ventana .cerrar { background: none; border: none; color: #fff; font-size: 2.6rem; line-height: 1; cursor: pointer; }
+		.escenario {
+		  height: min(56vh, 560px);
+		  display: flex;
+		  align-items: center;
+		  justify-content: center;
+		  background: #000;
+		  border-radius: 10px;
+		  overflow: hidden;
+		}
+		.escenario img { max-width: 100%; max-height: 100%; }
+		.escenario iframe { width: 100%; height: 100%; border: 0; }
+		.miniaturas { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; padding-bottom: 4px; }
+		.miniaturas button {
+		  flex: 0 0 110px;
+		  height: 70px;
+		  padding: 0;
+		  background: #000;
+		  border: 3px solid transparent;
+		  border-radius: 8px;
+		  overflow: hidden;
+		  cursor: pointer;
+		  opacity: 0.6;
+		}
+		.miniaturas button.activo { border-color: var(--rojo); opacity: 1; }
+		.miniaturas img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+		.descripcion { margin-top: 16px; line-height: 1.7; color: #efe0c2; max-width: 70ch; }
+		.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 12px; }
+		.etiquetas li { border: 1px solid var(--rojo); border-radius: 999px; padding: 2px 12px; }
+		.enlace { display: inline-block; margin-top: 14px; color: #fff; border-bottom: 2px solid var(--rojo); text-decoration: none; }
+		.ventana-pie { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+		.ventana-pie button {
+		  background: none;
+		  color: #fff;
+		  font: inherit;
+		  border: 1px solid rgba(255,255,255,0.4);
+		  border-radius: 4px;
+		  padding: 6px 16px;
+		  cursor: pointer;
+		}
+		.ventana-pie button:hover { border-color: var(--rojo); background: var(--rojo); }
+		/* Aviso donde todavía falta el enlace de YouTube */
+		.pendiente { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 8px; }
+		.reel, .escenario { position: relative; }
+		.reel iframe { width: 100%; height: 100%; border: 0; display: block; }
+		[hidden] { display: none !important; }
+
+		/* ---------- EXPERIENCE ---------- */
+		#experiencia { min-height: auto; }
+		.trayectoria { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1000px; margin: 0 auto; }
+		.trayectoria h3 { font-family: "Pirata One", serif; font-size: 2rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; }
+		/* ---------- FOOTER: fondo negro ---------- */
+		.pie-pagina {
+		  min-height: 70vh;
+		  display: flex;
+		  flex-direction: column;
+		  align-items: center;
+		  justify-content: center;
+		  text-align: center;
+		  padding: 60px 24px 30px;
+		  border-top: 4px solid var(--rojo);
+		  background: #000;
+		}
+		.pie-pagina img {
+		  width: 110px;
+		  height: 110px;
+		  border-radius: 50%;
+		  object-fit: cover;
+		  border: 3px solid #fff;
+		  margin-bottom: 20px;
+		}
+		.pie-pagina .nombre-pie {
+		  font-family: "Pirata One", serif;
+		  font-size: clamp(2rem, 5vw, 3.5rem);
+		  font-weight: 500;
+		  text-transform: uppercase;
+		  letter-spacing: 0.1em;
+		}
+		.pie-pagina .rol { font-size: 1.2rem; color: #efe0c2; margin-top: 4px; }
+		.pie-pagina .redes-pie {
+		  display: flex;
+		  flex-wrap: wrap;
+		  justify-content: center;
+		  gap: 8px;
+		  margin: 28px 0;
+		}
+		.pie-pagina .redes-pie a,
+		.pie-pagina .subir {
+		  color: #fff;
+		  text-decoration: none;
+		  font-size: 1.3rem;
+		  padding: 2px 12px;
+		  border: 1px solid transparent;
+		  border-radius: 4px;
+		  transition: border-color 0.2s;
+		}
+		.pie-pagina .redes-pie a:hover,
+		.pie-pagina .redes-pie a:focus-visible,
+		.pie-pagina .subir:hover,
+		.pie-pagina .subir:focus-visible { border-color: #fff; outline: none; }
+		.pie-pagina .subir { background: var(--rojo); border-color: var(--rojo); }
+		.pie-pagina small { margin-top: 40px; font-size: 0.95rem; color: #c8b493; }
+
+		/* ---------- ABOUT ---------- */
+		.about-intro { text-align: center; max-width: 820px; margin: 0 auto 56px; }
+		.about-intro .foto {
+		  width: 200px;
+		  height: 200px;
+		  border-radius: 50%;
+		  object-fit: cover;
+		  display: block;
+		  margin: 0 auto 32px;
+		  border: 6px solid #fff;
+		  background: linear-gradient(135deg, var(--madera-clara), #1b0f08);
+		  box-shadow: 0 0 0 6px var(--madera), 0 0 0 9px var(--rojo);
+		}
+		.about-intro .frase {
+		  font-family: "Pirata One", serif;
+		  font-size: clamp(1.8rem, 3.5vw, 3rem);
+		  font-weight: 500;
+		  line-height: 1.2;
+		  text-transform: uppercase;
+		}
+		.about-intro p {
+		  font-size: 1.2rem;
+		  line-height: 1.7;
+		  color: #efe0c2;
+		  margin: 18px auto 0;
+		  max-width: 62ch;
+		}
+
+		/* Programas */
+		.programas {
+		  display: grid;
+		  grid-template-columns: repeat(4, 1fr);
+		  gap: 24px;
+		  max-width: 1000px;
+		  margin: 0 auto;
+		  align-items: start;
+		}
+		.programa {
+		  width: 100%;
+		  border: 6px solid #fff;
+		  border-radius: 15px;
+		  background: linear-gradient(135deg, var(--madera-clara), #1b0f08);
+		  color: #fff;
+		  font: inherit;
+		  text-align: center;
+		  padding: 24px 12px 18px;
+		  cursor: pointer;
+		  transition: border-color 0.2s;
+		}
+		.programa:hover,
+		.programa:focus-visible,
+		.programa.abierto { border-color: var(--rojo); outline: none; }
+		.programa .sigla {
+		  display: block;
+		  font-family: "Pirata One", serif;
+		  font-size: 4.5rem;
+		  font-weight: 600;
+		  line-height: 1;
+		}
+		.programa .nombre { display: block; font-size: 1.25rem; margin-top: 6px; }
+		.programa .detalle {
+		  display: none;
+		  margin-top: 12px;
+		  font-size: 1.05rem;
+		  line-height: 1.5;
+		  color: #efe0c2;
+		}
+		.ps .sigla { color: #31a8ff; }
+		.ae .sigla { color: #9999ff; }
+		.pr .sigla { color: #e77bff; }
+		.bl .sigla { color: #ff9a3c; }
+
+		/* ---------- CONTACT ---------- */
+		.contacto-caja {
+		  display: grid;
+		  grid-template-columns: 1fr 1fr;
+		  gap: 48px;
+		  max-width: 1000px;
+		  margin: 0 auto;
+		}
+		.contacto-caja p { font-size: 1.25rem; line-height: 1.7; color: #efe0c2; margin-bottom: 24px; }
+		.redes { list-style: none; }
+		.redes li { margin-bottom: 12px; }
+		.redes a {
+		  color: #fff;
+		  font-size: 1.5rem;
+		  text-decoration: none;
+		  border-bottom: 2px solid var(--rojo);
+		  padding-bottom: 2px;
+		  transition: color 0.2s;
+		}
+		.redes a:hover { color: var(--rojo); }
+
+		form label { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+		form input, form textarea {
+		  width: 100%;
+		  background: rgba(255,255,255,0.08);
+		  border: 1px solid rgba(255,255,255,0.4);
+		  border-radius: 4px;
+		  color: #fff;
+		  font: inherit;
+		  padding: 10px 12px;
+		  margin-bottom: 18px;
+		  transition: border-color 0.2s;
+		}
+		form input:focus, form textarea:focus { outline: none; border-color: var(--rojo); }
+		form textarea { min-height: 140px; resize: vertical; }
+		form .error { border-color: #ff6b7a; }
+		form button {
+		  background: var(--rojo);
+		  border: none;
+		  color: #fff;
+		  font: inherit;
+		  font-size: 1.2rem;
+		  padding: 10px 32px;
+		  border-radius: 4px;
+		  cursor: pointer;
+		  transition: background 0.2s;
+		}
+		form button:hover { background: #bd432c; }
+		#mensaje-form { margin-top: 16px; font-size: 1.1rem; min-height: 1.5em; }
+
+		/* Títulos torcidos con un trazo irregular */
+		.contenido h2 { transform: rotate(-3deg); }
+		.contenido h2::after { width: 150px; height: 7px; transform: rotate(2deg) translateX(24px); border-radius: 60% 20% 50% 30%; }
+
+		/* Trozos de cinta adhesiva */
+		.cinta { position: relative; }
+		.cinta::before {
+		  content: "";
+		  position: absolute;
+		  z-index: 2;
+		  top: -14px;
+		  left: 50%;
+		  width: 110px;
+		  height: 30px;
+		  margin-left: -55px;
+		  background: rgba(240, 228, 190, 0.7);
+		  transform: rotate(var(--cinta, -4deg));
+		  pointer-events: none;
+		}
+
+		/* Demo reel */
+		.caja-reel { width: 90%; margin: 0 0 0 3%; transform: rotate(-1.5deg); --cinta: 5deg; }
+		.reel { box-shadow: 14px 16px 0 rgba(224, 150, 60, 0.75); }
+
+		/* Pestañas como etiquetas pegadas */
+		.filtros { margin: 70px 0 56px; gap: 18px; }
+		.filtros button { background: #fff; color: var(--madera); border: 0; border-radius: 2px; transform: rotate(-4deg); box-shadow: 4px 4px 0 rgba(0,0,0,0.35); }
+		.filtros button:nth-child(2) { transform: rotate(3deg) translateY(10px); }
+		.filtros button:nth-child(3) { transform: rotate(-2deg) translateY(-3px); }
+		.filtros button.activo { color: #fff; }
+
+		.proyectos {
+		  display: grid;
+		  grid-template-columns: repeat(12, 1fr);
+		  align-items: start;
+		  column-gap: 8px;
+		  row-gap: 30px;
+		  padding: 10px 0 40px;
+		}
+		/* ---------- CARTAS: CARTEL DE RECOMPENSA ---------- */
+		.marco {
+		  position: relative;
+		  display: block;
+		  width: 100%;
+		  padding: 8px 14px 14px;
+		  border: 0;
+		  border-radius: 14px;
+		  background: var(--pergamino);
+		  box-shadow: inset 0 0 22px rgba(110,45,10,0.65), 0 16px 30px rgba(0,0,0,0.6);
+		  color: var(--tinta);
+		  font: inherit;
+		  text-align: center;
+		  cursor: pointer;
+		  transform: rotate(var(--giro, 0deg));
+		  transition: transform 0.3s, box-shadow 0.3s;
+		}
+		/* Titular grande del cartel */
+		.cartel {
+		  display: block;
+		  font-family: "Playfair Display", serif;
+		  font-size: clamp(1.7rem, 14cqw, 4.6rem);
+		  font-weight: 900;
+		  line-height: 1.05;
+		  letter-spacing: 0.03em;
+		  transform: scaleY(1.2);
+		  margin: 6px 0 10px;
+		}
+		.marco { container-type: inline-size; }
+		.recorte {
+		  display: block;
+		  position: relative;
+		  aspect-ratio: var(--forma, 4 / 3);
+		  overflow: hidden;
+		  border: 3px solid var(--tinta);
+		  background: linear-gradient(135deg, var(--madera-clara), #1b0f08);
+		}
+		.recorte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.45); transition: filter 0.4s; }
+		.marco:hover .recorte > *,
+		.marco:focus-visible .recorte > * { filter: none; }   /* recupera sus colores */
+
+		.marco .info { display: block; padding-top: 10px; line-height: 1.2; }
+		.info strong { display: block; font-family: "Playfair Display", serif; font-size: 1.35rem; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
+		.marco .tipo {
+		  display: inline-block;
+		  margin-top: 8px;
+		  padding: 1px 14px;
+		  border-top: 2px solid var(--tinta);
+		  border-bottom: 2px solid var(--tinta);
+		  font-size: 0.85rem;
+		  letter-spacing: 0.2em;
+		  text-transform: uppercase;
+		}
+
+		/* Brillo holográfico de carta coleccionable */
+		.marco::after {
+		  content: "";
+		  position: absolute;
+		  inset: 0;
+		  z-index: 1;
+		  border-radius: inherit;
+		  background: linear-gradient(115deg, transparent 30%, rgba(255,90,90,0.28) 40%, rgba(255,225,100,0.38) 47%, rgba(100,255,190,0.28) 54%, rgba(110,150,255,0.28) 61%, transparent 70%);
+		  background-size: 260% 100%;
+		  background-position: 130% 0;
+		  mix-blend-mode: multiply;
+		  opacity: 0;
+		  pointer-events: none;
+		}
+		.marco:hover::after,
+		.marco:focus-visible::after { opacity: 1; background-position: -40% 0; transition: background-position 0.9s; }
+		/* La carta destacada brilla siempre */
+		.marco.destacado { box-shadow: inset 0 0 22px rgba(110,45,10,0.65), 0 0 0 4px var(--oro), 0 16px 34px rgba(0,0,0,0.6); }
+		.marco.destacado .tipo { background: var(--rojo); border-color: var(--rojo); color: #fff4dc; }
+		.marco.destacado::after { opacity: 0.8; animation: holo 5s ease-in-out infinite alternate; }
+		@keyframes holo { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+
+		/* Al pasar el ratón: se endereza, crece y se pone delante */
+		.marco:hover,
+		.marco:focus-visible {
+		  z-index: 3;
+		  outline: none;
+		  transform: rotate(0deg) scale(1.05);
+		  box-shadow: inset 0 0 22px rgba(110,45,10,0.65), 0 0 0 4px var(--rojo), 0 24px 44px rgba(0,0,0,0.65);
+		}
+
+		.marco:nth-child(6n+1) { grid-column: 1 / span 6; --giro: -3deg; --forma: 4 / 3; }
+		.marco:nth-child(6n+2) { grid-column: 8 / span 4; --giro: 4.5deg; --forma: 3 / 4; margin-top: 70px; }
+		.marco:nth-child(6n+3) { grid-column: 2 / span 4; --giro: 2.5deg; --forma: 1 / 1; margin-top: -20px; }
+		.marco:nth-child(6n+4) { grid-column: 6 / span 7; --giro: -2deg; --forma: 16 / 10; margin-top: 40px; }
+		.marco:nth-child(6n+5) { grid-column: 1 / span 5; --giro: -5deg; --forma: 5 / 4; margin-top: 10px; }
+		.marco:nth-child(6n)   { grid-column: 7 / span 5; --giro: 3deg; --forma: 4 / 5; margin-top: -30px; }
+		.marco.destacado { --forma: 16 / 10; grid-column: 1 / span 8; }
+		.marco.destacado + .marco { grid-column: 9 / span 4; margin-top: 130px; }
+
+		/* Foto de perfil y programas */
+		.about-intro .foto { transform: rotate(-6deg); }
+		.programa { transform: rotate(-4deg); }
+		.programa:nth-child(2) { transform: rotate(3deg) translateY(28px); }
+		.programa:nth-child(3) { transform: rotate(-1deg) translateY(-10px); }
+		.programa:nth-child(4) { transform: rotate(5deg) translateY(18px); }
+
+		/* Experiencias como notas pegadas, en zigzag */
+		.trayectoria h3 { transform: rotate(-2deg); }
+		.linea { list-style: none; }
+		.linea li {
+		  position: relative;
+		  width: 92%;
+		  margin-bottom: 38px;
+		  padding: 26px 22px 18px;
+		  background: #f6f1e6;
+		  color: var(--madera);
+		  box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+		  transform: rotate(-2.5deg);
+		}
+		.linea li:nth-child(even) { margin-left: 8%; transform: rotate(2deg); --cinta: 6deg; }
+		.linea .fecha { font-family: "Caveat", cursive; font-size: 1.35rem; color: #2f56c9; }
+		.linea h4 { font-size: 1.3rem; font-weight: 500; line-height: 1.35; }
+		.linea p { line-height: 1.6; }
+		.trayectoria > div:nth-child(2) { margin-top: 70px; }
+
+		/* Cubierta de madera */
+		.contenido {
+		  background:
+		    repeating-linear-gradient(90deg, transparent 0 138px, rgba(0,0,0,0.4) 138px 141px, rgba(255,210,150,0.06) 141px 143px),
+		    repeating-linear-gradient(0deg, rgba(255,210,150,0.025) 0 2px, transparent 2px 9px),
+		    var(--madera);
+		}
+		.titulo, .contenido h2 { font-family: "Pirata One", serif; font-weight: 400; }
+		.contenido h2 { color: #f3e2bc; text-shadow: 4px 4px 0 rgba(0,0,0,0.55); }
+		.titulo { text-shadow: 4px 4px 0 rgba(0,0,0,0.65); }
+		.titulo span + span { border-color: var(--oro); }
+
+		/* Cabecera y logos */
+		.cabecera.con-fondo { border-color: var(--oro); }
+		.logo img, .pie-pagina img { border-color: var(--oro); }
+		.menu { font-family: "Pirata One", serif; }
+		.menu a:hover, .menu a:focus-visible { border-color: var(--oro); }
+
+		/* Reel y pestañas */
+		.reel { border-color: #ead3a3; box-shadow: 14px 16px 0 rgba(0,0,0,0.55); }
+		.filtros button { background: var(--pergamino); color: var(--tinta); font-family: "Playfair Display", serif; font-weight: 700; }
+		.filtros button.activo { background: var(--rojo); color: #fff4dc; }
+
+		/* Piezas de pergamino: ventana, presentación, notas y contacto */
+		.ventana, .about-intro, .linea li, .contacto-caja {
+		  background: var(--pergamino);
+		  color: var(--tinta);
+		  box-shadow: inset 0 0 30px rgba(110,45,10,0.6), 0 16px 32px rgba(0,0,0,0.5);
+		}
+		.ventana { border: 3px solid var(--tinta); }
+		.ventana .cerrar, .ventana-pie button, .enlace { color: var(--tinta); }
+		.ventana-pie button { border-color: var(--tinta); }
+		.ventana-pie button:hover { color: #fff4dc; }
+		.descripcion { color: var(--tinta); }
+
+		.about-intro { padding: 36px 28px; border-radius: 10px; }
+		.about-intro p, .linea p, .contacto-caja p { color: var(--tinta); }
+		.about-intro .foto { border-color: var(--tinta); box-shadow: 0 0 0 5px var(--oro); }
+
+		.programa { background: var(--pergamino); border: 3px solid var(--tinta); color: var(--tinta); box-shadow: inset 0 0 18px rgba(110,45,10,0.55), 0 10px 20px rgba(0,0,0,0.5); }
+		.programa .sigla { font-family: "Playfair Display", serif; font-weight: 900; color: var(--tinta); }
+		.programa .detalle { color: var(--tinta); }
+
+		.trayectoria h3 { color: #f3e2bc; }
+		.linea .fecha { color: var(--rojo); }
+
+		.contacto-caja { padding: 40px; border-radius: 10px; }
+		.redes a { color: var(--tinta); }
+		.redes a:hover { color: var(--rojo); }
+		form input, form textarea { color: var(--tinta); background: rgba(255,250,235,0.55); border: 2px solid var(--tinta); }
+		form button { color: #fff4dc; }
+		#mensaje-form { font-weight: 500; }
+
+		.pie-pagina { background: #120a05; border-top-color: var(--oro); }
+		.pie-pagina .nombre-pie { color: var(--oro); }
+
+		:root {
+		  --madera: #1d0b36;
+		  --madera-clara: #4b2487;
+		  --rojo: #d3213d;
+		  --tinta: #0f0b18;
+		  --oro: #f6c928;
+		  --morado: #4b2487;
+		  --morado-claro: #7b4fc9;
+		  --azul: #1c78c0;
+		  --nube: #fbfaff;
+		  --pergamino: radial-gradient(rgba(15,11,24,0.2) 1.2px, transparent 1.5px) 0 0 / 9px 9px, #f6f4f8;
+		}
+		body { font-family: "Barlow Condensed", sans-serif; font-weight: 500; background: var(--madera); }
+		/* Marco de carta alrededor de toda la pantalla */
+		body::after {
+		  content: ""; position: fixed; inset: 0; z-index: 9; pointer-events: none;
+		  border: 10px solid var(--morado);
+		  box-shadow: inset 0 0 0 3px var(--oro), inset 0 0 0 5px var(--tinta);
+		}
+		/* Fondo: imagen en duotono morado con trama de puntos */
+		.fondo-fijo { background-color: transparent; background-blend-mode: normal; }
+
+		/* Cabecera */
+		.cabecera.con-fondo { background: rgba(29,11,54,0.93); border-color: var(--oro); box-shadow: 4px 6px 0 var(--tinta); }
+		.logo img, .pie-pagina img { border-color: var(--oro); }
+		.menu { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 1.25rem; letter-spacing: 0.04em; }
+		.menu a { border-radius: 6px; }
+		.menu a:hover, .menu a:focus-visible { border-color: var(--oro); }
+		.menu a.activo { background: var(--rojo); border-color: var(--rojo); }
+		.barra { color: var(--oro); }
+
+		/* Títulos */
+		.titulo { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4.4vw, 4rem); color: var(--nube); text-shadow: 3px 3px 0 var(--morado), 6px 6px 0 var(--tinta); }
+		.titulo span + span { border-color: var(--oro); }
+		.contenido h2 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 4.2rem; letter-spacing: 0.08em; color: var(--nube); text-shadow: 4px 4px 0 var(--morado), 8px 8px 0 var(--tinta); }
+		.contenido h2::after { background: var(--oro); border-radius: 2px; }
+		.trayectoria h3 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--oro); }
+
+		/* Fondo del contenido: marco morado oscuro con puntos dorados */
+		.contenido {
+		  background: linear-gradient(180deg, #1d0b36, #2a1250 50%, #1d0b36);
+		}
+		#trabajos::before { background: radial-gradient(ellipse at 90% 0%, rgba(123,79,201,0.4), transparent 55%); }
+		#sobre-mi::before { background: radial-gradient(ellipse at 0% 50%, rgba(123,79,201,0.3), transparent 50%), rgba(0,0,0,0.25); border-color: rgba(246,201,40,0.35); }
+		#experiencia::before { background: radial-gradient(ellipse at 100% 0%, rgba(123,79,201,0.3), transparent 55%); }
+		#contacto::before { background: radial-gradient(ellipse at 100% 100%, rgba(123,79,201,0.4), transparent 55%); }
+
+		/* Viñetas de manga: papel blanco con trama, borde negro y sombra dura */
+		.ventana, .about-intro, .linea li, .contacto-caja, .programa {
+		  background: var(--pergamino); color: var(--tinta);
+		  border: 3px solid var(--tinta); border-radius: 6px;
+		  box-shadow: 6px 6px 0 var(--tinta);
+		}
+		.ventana { box-shadow: 0 0 0 4px var(--morado), 0 0 0 7px var(--oro); }
+		.programa { box-shadow: 5px 5px 0 var(--tinta); }
+		.about-intro .foto { border-color: var(--tinta); box-shadow: 0 0 0 5px var(--oro); }
+		.about-intro .frase, .ventana h3 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; color: var(--morado); }
+		.about-intro .frase { font-size: clamp(1.4rem, 3vw, 2.4rem); }
+		.programa .sigla { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+		.ps .sigla { color: var(--azul); } .ae .sigla { color: var(--morado); } .pr .sigla { color: var(--rojo); } .bl .sigla { color: #c47a00; }
+		.linea .fecha { display: inline-block; padding: 0 10px; background: var(--morado); color: var(--oro); font-family: "Barlow Condensed", sans-serif; font-size: 1.1rem; font-weight: 700; }
+		.escenario { border: 3px solid var(--tinta); border-radius: 4px; }
+		.etiquetas li { background: var(--azul); color: #fff; border: 0; border-radius: 4px; padding: 2px 12px; }
+		.enlace, .redes a { border-bottom: 3px solid var(--oro); }
+		.redes a:hover { color: var(--morado); }
+
+		/* Reel y filtros: etiquetas tipo "On Play" / "Once Per Turn" */
+		.cinta::before { background: rgba(246,201,40,0.75); }
+		.reel { border: 5px solid var(--tinta); border-radius: 6px; box-shadow: 0 0 0 5px var(--morado), 0 0 0 8px var(--oro), 14px 16px 0 rgba(0,0,0,0.6); }
+		.filtros button { background: var(--azul); color: #fff; border-radius: 5px; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 1rem; box-shadow: 4px 4px 0 var(--tinta); }
+		.filtros button.activo { background: var(--rojo); color: #fff; }
+
+		/* Proyectos: cartas de TCG */
+		.marco {
+		  padding: 12px 12px 14px; text-align: left; color: var(--nube);
+		  background: linear-gradient(160deg, var(--morado-claro), var(--morado) 35%, #2b1259);
+		  border: 3px solid var(--tinta); border-radius: 12px;
+		  box-shadow: inset 0 0 0 2px rgba(246,201,40,0.55), 6px 8px 0 rgba(0,0,0,0.55);
+		}
+		.cartel {
+		  position: absolute; top: 0; left: 0; z-index: 3; margin: 0; min-width: 62px;
+		  padding: 6px 14px 10px 12px; text-align: center; line-height: 1; letter-spacing: 0; transform: none;
+		  font-family: "Dela Gothic One", sans-serif; font-size: 1.7rem; font-weight: 400; color: var(--oro);
+		  background: var(--morado); border-right: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); border-radius: 10px 0 18px 0;
+		}
+		.recorte { border: 3px solid var(--tinta); background: #111; }
+		.marco .recorte > img { filter: grayscale(1) contrast(1.15); transition: filter 0.4s; }
+		.marco:hover .recorte > img,
+		.marco:focus-visible .recorte > img { filter: none; }
+		.marco .info { padding-top: 12px; text-align: left; }
+		.info strong { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; text-transform: none; color: var(--oro); }
+		.marco .tipo { display: block; margin-top: 8px; padding: 6px 0 0; border: 0; border-top: 2px solid rgba(246,201,40,0.5); font-size: 0.85rem; letter-spacing: 0.3em; color: #c9b5ee; background: none; }
+		.marco::after { mix-blend-mode: screen; }
+		.marco.destacado { box-shadow: inset 0 0 0 2px var(--oro), 0 0 0 4px var(--oro), 0 16px 34px rgba(0,0,0,0.6); }
+		.marco.destacado .tipo { display: inline-block; padding: 2px 12px; border: 0; border-radius: 4px; background: var(--rojo); color: #fff; letter-spacing: 0.15em; }
+		.marco:hover, .marco:focus-visible { box-shadow: inset 0 0 0 2px var(--oro), 0 0 0 4px var(--oro), 0 24px 40px rgba(0,0,0,0.65); }
+
+		/* Formulario */
+		form input, form textarea { background: #fff; border: 2px solid var(--tinta); border-radius: 3px; }
+		form button { background: var(--morado); color: var(--oro); font-family: "Dela Gothic One", sans-serif; font-size: 1rem; border: 3px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta); }
+		form button:hover { background: var(--morado-claro); }
+
+		/* Pie de página */
+		.pie-pagina { background: #0f0620; border-top: 4px solid var(--oro); }
+		.pie-pagina .nombre-pie { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.8rem); letter-spacing: 0.04em; color: var(--oro); }
+		.pie-pagina .rol { color: #cbb6f0; }
+		.pie-pagina small { color: #a98fd6; }
+		.pie-pagina .redes-pie a:hover, .pie-pagina .redes-pie a:focus-visible { border-color: var(--oro); }
+		.fondo-fijo::after { background: rgba(0, 0, 0, 0.3); }
+		.hero { position: relative; overflow: hidden; }
+		/* Letras con contorno de tinta */
+		.titulo, .contenido h2 { -webkit-text-stroke: 4px var(--tinta); paint-order: stroke fill; }
+		.contenido h2 { text-shadow: 5px 5px 0 var(--morado), 9px 9px 0 var(--tinta); }
+		.pie-pagina .nombre-pie { -webkit-text-stroke: 3px var(--tinta); paint-order: stroke fill; }
+
+		/* Fondo morado liso, con cortes de viñeta inclinados y líneas de acción */
+		#sobre-mi::before { transform: translateX(-50%) skewY(-1.5deg); border-width: 4px; border-color: var(--tinta); background: rgba(0,0,0,0.28); }
+		#trabajos::before { background: repeating-conic-gradient(from 90deg at 100% 0%, rgba(15,11,24,0.35) 0 1deg, transparent 1deg 5deg); }
+		#contacto::before { background: repeating-conic-gradient(from 180deg at 0% 100%, rgba(15,11,24,0.35) 0 1deg, transparent 1deg 5deg); }
+		#experiencia::before { background: none; }
+
+		/* Viñetas más marcadas */
+		.ventana, .about-intro, .linea li, .contacto-caja, .programa { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
+		.ventana { box-shadow: 0 0 0 4px var(--morado), 0 0 0 7px var(--tinta); }
+		.about-intro { border-radius: 2px; }
+		.contacto-caja { border-radius: 2px; transform: rotate(-0.8deg); }
+		.marco { border-width: 4px; }
+
+		/* ---------- TABLET ---------- */
+		@media (max-width: 1024px) {
+		  .cabecera { top: 10px; left: 10px; right: 10px; padding: 6px 16px 6px 8px; }
+		  .logo img { width: 60px; height: 60px; }
+		  .menu { font-size: 1.1rem; }
+		  .hero { height: 100vh; height: 100svh; padding-top: 90px; }
+		  .titulo { flex-direction: column; letter-spacing: 0.25em; text-align: center; }
+		  .titulo span { padding: 0 0 0 0.25em; }  /* compensa el espacio que deja el letter-spacing tras la última letra */
+		  .titulo span + span {
+		    border-left: none;
+		    border-top: 3px solid var(--rojo);
+		    margin-top: 12px;
+		    padding-top: 12px;
+		  }
+		  .contenido section { padding: 100px 24px 40px; }
+		  .contenido h2 { font-size: 3.5rem; }
+		  .contacto-caja { padding: 28px 18px; }
+		  .contacto-caja,
+		  .trayectoria { grid-template-columns: 1fr; }
+		  .marco:nth-child(n) { grid-column: span 6; }
+		  .marco:nth-child(even) { margin-top: 50px; }
+		  .marco:nth-child(odd) { margin-top: 0; }
+		  .marco.destacado:nth-child(n) { grid-column: 1 / span 11; }
+		  .marco.destacado + .marco:nth-child(n) { grid-column: 4 / span 8; margin-top: 20px; }
+		  .contacto-caja { grid-template-columns: minmax(0, 1fr); }
+		  .redes a { overflow-wrap: anywhere; }
+		  .programas { grid-template-columns: repeat(2, 1fr); }
+		}
+
+		/* ---------- MÓVIL ---------- */
+		@media (max-width: 480px) {
+		  .logo img { width: 46px; height: 46px; }
+		  .menu { font-size: 0.8rem; gap: 0; }
+		  .menu a { padding: 2px 4px; }
+		  .menu .barra { display: none; }
+		  .programa .sigla { font-size: 3.2rem; }
+		  .programas { gap: 14px; }
+		  .contenido h2 { font-size: 2.6rem; letter-spacing: 0.12em; }
+		}
+
+		@media (max-width: 360px) {
+		  .logo img { width: 38px; height: 38px; }
+		  .menu { font-size: 0.68rem; }
+		}
+
+		@media (max-width: 600px) {
+		  .redes a { font-size: 1.2rem; }
+		  .marco:nth-child(n) { grid-column: 1 / span 11; margin-top: 0; }
+		  .marco:nth-child(even) { grid-column: 2 / span 11; }
+		  .marco.destacado:nth-child(n) { grid-column: 1 / -1; }
+		  .marco.destacado + .marco:nth-child(n) { grid-column: 2 / span 11; margin-top: 0; }
+		  .caja-reel { width: 94%; }
+		  .linea li { width: 95%; }
+		  .linea li:nth-child(even) { margin-left: 5%; }
+		  .trayectoria > div:nth-child(2) { margin-top: 0; }
+		  .programa:nth-child(n) .detalle { font-size: 0.95rem; }
+		  .ventana { padding: 14px; }
+		  .escenario { height: 40vh; }
+		}
+
+		@media (max-width: 600px) {
+		  .contenido h2 { font-size: 2rem; letter-spacing: 0.04em; }
+		  .titulo { font-size: 1.4rem; letter-spacing: 0.1em; }
+		  .cartel { font-size: 1.3rem; min-width: 48px; }
+		  body::after { border-width: 6px; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+		  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+		}
+	</style>
+</head>
+<body>
+  <div class="fondo-fijo"></div>
+
+  <header class="cabecera">
+    <a href="#inicio" class="logo">
+      <img src="img/icono.png" alt="Logo">
+    </a>
+    <nav class="menu">
+      <a href="#trabajos">Work</a>
+      <span class="barra">/</span>
+      <a href="#sobre-mi">About</a>
+      <span class="barra">/</span>
+      <a href="#experiencia">Experience</a>
+      <span class="barra">/</span>
+      <a href="#contacto">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <h1 class="titulo">
+      <span>Character Artist</span>
+      <span>2D/3D Animator</span>
+    </h1>
+  </section>
+
+  <main class="contenido">
+
+    <!-- WORK -->
+    <section id="trabajos">
+      <h2>Work</h2>
+
+      <!-- Demo reel -->
+      <div class="caja-reel cinta">
+        <div class="reel"></div>
+      </div>
+
+      <!-- Pestañas por categoría -->
+      <div class="filtros">
+        <button type="button" class="activo" data-filtro="characters">Characters</button>
+        <button type="button" data-filtro="animation">Animation</button>
+        <button type="button" data-filtro="environments">Environments &amp; Props</button>
+      </div>
+      <div class="proyectos"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="sobre-mi">
+      <h2>About</h2>
+
+      <div class="about-intro">
+        <img class="foto" src="img/fotoPerfil.jpg" alt="Foto de perfil">
+        <p class="frase">Creating Characters, Building Worlds</p>
+        <p>My name is Samuel Miranda, and I am a multimedia creator from Seville, Spain. I am currently studying 3D Animation, Video Games and Interactive Environments. I enjoy creating characters with well-crafted anatomy and lots of personality, from the first sketch to the final render.</p>
+      </div>
+
+      <!-- Programas -->
+      <div class="programas">
+        <button type="button" class="programa ps" aria-expanded="false">
+          <span class="sigla">Ps</span><span class="nombre">Photoshop</span>
+          <span class="detalle">Textures, References and Render Retouching.</span>
+        </button>
+        <button type="button" class="programa ae" aria-expanded="false">
+          <span class="sigla">Ae</span><span class="nombre">After Effects</span>
+          <span class="detalle">Animations and Effects</span>
+        </button>
+        <button type="button" class="programa pr" aria-expanded="false">
+          <span class="sigla">Pr</span><span class="nombre">Premiere Pro</span>
+          <span class="detalle">Video Editing</span>
+        </button>
+        <button type="button" class="programa bl" aria-expanded="false">
+          <span class="sigla">Bl</span><span class="nombre">Blender</span>
+          <span class="detalle">3D Modeling, Sculpting and Rendering</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experiencia">
+      <h2>Experience</h2>
+      <div class="trayectoria">
+        <div>
+          <h3>Work experience</h3>
+          <ol class="linea">
+            <li>
+              <span class="fecha">3D Artist & Animator Intern | The Game Kitchen</span>
+              <h4>Remote | Seville, Spain</h4>
+              <p>Developed a game character prototype, handling the full 3D character pipeline, including modeling, topology, texturing, rigging and animation.</p>
+            </li>
+            <li>
+              <span class="fecha">Social Media Content Creator & Game Tester Intern | Enthariel Games</span>
+              <h4>Remote | Seville, Spain</h4>
+              <p>Created visual and multimedia content for social media and conducted game testing and quality assurance.</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ol class="linea">
+            <li>
+              <span class="fecha">3D Animation, Video Games and Interactive Environments</span>
+              <h4>I.E.S Profesor Tierno Galván</h4>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto">
+      <h2>Contact</h2>
+      <div class="contacto-caja">
+        <div>
+          <p>Do you have a project in mind? Send me a message and I'll get back to you as soon as possible</p>
+          <ul class="redes">
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=smirandahernandez2003@gmail.com">smirandahernandez2003@gmail.com</a></li> 
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+
+        <form id="form-contacto" novalidate>
+          <label for="nombre">Name</label>
+          <input type="text" id="nombre" name="nombre">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+          <label for="mensaje">Message</label>
+          <textarea id="mensaje" name="mensaje"></textarea>
+          <button type="submit">Write email</button>
+          <p id="mensaje-form" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pie-pagina">
+    <img src="img/icono.png" alt="Logo">
+    <p class="nombre-pie">Samuel Miranda</p>
+    <p class="rol">Character Artist · 2D/3D Animator</p>
+    <nav class="redes-pie">
+      <a href="mailto:smirandahernandez2003@gmail.com">Email</a>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <a class="subir" href="#inicio">Back to top</a>
+    <small>© 2026 Samuel Miranda</small>
+  </footer>
+
+  <!-- Ventana que muestra cada proyecto -->
+  <dialog class="ventana" id="ventana" aria-labelledby="v-titulo">
+    <div class="ventana-cabecera">
+      <h3 id="v-titulo"></h3>
+      <button type="button" class="cerrar" aria-label="Close">&times;</button>
+    </div>
+    <div class="escenario"></div>
+    <div class="miniaturas"></div>
+    <p class="descripcion"></p>
+    <ul class="etiquetas"></ul>
+    <a class="enlace" target="_blank" rel="noopener">View full project</a>
+    <div class="ventana-pie">
+      <button type="button" class="ant">&#8249; Previous project</button>
+      <button type="button" class="sig">Next project &#8250;</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script>
+  var DEMO_REEL = "https://youtu.be/zf7XUwvz_6U?si=P2dz08t0WsBuuvPm";
+
+  var PROYECTOS = [
+    {
+      titulo: "Featured Character",
+      categoria: "characters",
+      destacado: true,
+      archivos: ["img/fondo.jpg"],
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Character 1",
+      categoria: "characters",
+      archivos: ["img/carapropia.png"],
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Character 2",
+      categoria: "characters",
+      archivos: ["img/Capturafrente.png"],
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Character 3",
+      categoria: "characters",
+      archivos: ["img/dibujo.png"],
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Music Montage",
+      categoria: "animation",
+      archivos: ["https://youtu.be/lEoRHP7NVgU"],  
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Kinetics",
+      categoria: "animation",
+      archivos: ["https://youtu.be/22VSsTzM5Iw"],   
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Soft Body",
+      categoria: "animation",
+      archivos: ["https://youtu.be/FtDLS1Xb8d0"],  
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Dual Exercise",
+      categoria: "animation",
+      archivos: ["https://youtu.be/9fHp_hrPeAo"],  
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Pinocchio Scene",
+      categoria: "environments",
+      archivos: ["img/Miranda_Samuel_EscenarioPinocho.jpg"],
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "The Room",
+      categoria: "environments",
+      archivos: ["img/Miranda_Samuel_Habitación.png", ""],
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    },
+    {
+      titulo: "Prop",
+      categoria: "environments",
+      archivos: ["https://youtu.be/aks5_rlfI_Q"],   
+      descripcion: "",
+      programas: [],
+      enlace: ""
+    }
+  ];
+
+  $(function () {
+
+    // Si una imagen no existe, se oculta y se ve el degradado del marco
+    $('.foto, .pie-pagina img').on('error', function () { $(this).css('visibility', 'hidden'); });
+
+    // 0) Cabecera: aparece el fondo al salir del hero y se marca la sección actual
+    function alScroll() {
+      var y = $(window).scrollTop();
+      $('.cabecera').toggleClass('con-fondo', y > $('.hero').outerHeight() - 120);
+      $('.menu a').removeClass('activo');
+      $('main section').each(function () {
+        var top = $(this).offset().top - 200;
+        if (y >= top && y < top + $(this).outerHeight()) {
+          $('.menu a[href="#' + this.id + '"]').addClass('activo');
+        }
+      });
+    }
+    $(window).on('scroll', alScroll);
+    alScroll();
+
+    // 1) Programas de About: se abre uno cada vez
+    $('.programa').on('click', function () {
+      var $p = $(this);
+      var abrir = !$p.hasClass('abierto');
+
+      $('.programa.abierto').removeClass('abierto').attr('aria-expanded', 'false')
+        .find('.detalle').slideUp(250);
+
+      if (abrir) {
+        $p.addClass('abierto').attr('aria-expanded', 'true').find('.detalle').slideDown(250);
+      }
+    });
+
+    // 2) Work: crea las tarjetas de la categoría activa
+    var visibles = []; 
+    var indice = 0;     
+    var ventana = document.getElementById('ventana');
+
+    // Saca el código del vídeo de cualquier tipo de enlace de YouTube
+    function idYoutube(ruta) {
+      var m = String(ruta).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function reproductor(id, titulo, extra) {
+      return $('<iframe>').attr({
+        src: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1' + extra,
+        title: titulo,
+        allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen',
+        allowfullscreen: true,
+        referrerpolicy: 'strict-origin-when-cross-origin'
+      });
+    }
+
+    function pendiente() { return $('<span class="pendiente">').text('Video coming soon'); }
+
+    // Quita los huecos vacíos si el proyecto ya tiene otros archivos
+    function archivosDe(p) {
+      var llenos = p.archivos.filter(Boolean);
+      return llenos.length ? llenos : [''];
+    }
+
+    // Miniatura de una imagen o de un vídeo de YouTube
+    function vistaPrevia(ruta, texto) {
+      if (!ruta) return pendiente();
+      var id = idYoutube(ruta);
+      return $('<img>')
+        .on('error', function () { $(this).css('visibility', 'hidden'); })
+        .attr({ src: id ? 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg' : ruta, alt: texto });
+    }
+
+    // Demo reel
+    var idReel = idYoutube(DEMO_REEL);
+    $('.reel').append(idReel ? reproductor(idReel, 'Demo reel', '&enablejsapi=1') : pendiente());
+
+    function pintar(categoria) {
+      visibles = PROYECTOS.filter(function (p) { return p.categoria === categoria; });
+      var $rejilla = $('.proyectos').empty();
+
+      $.each(visibles, function (i, p) {
+        var $t = $('<button type="button" class="marco">').toggleClass('destacado', !!p.destacado);
+        var $info = $('<span class="info">').append($('<strong>').text(p.titulo));
+        var tipos = { characters: 'Character', animation: 'Animation', environments: 'Environment' };
+        var $tipo = $('<span class="tipo">').text(p.destacado ? 'Legendary' : tipos[p.categoria]);
+        $t.addClass(p.categoria);
+        $t.append($('<span class="cartel" aria-hidden="true">').text(p.destacado ? '10' : i + 1), $('<span class="recorte">').append(vistaPrevia(archivosDe(p)[0], p.titulo)), $info, $tipo);
+
+        $t.on('click', function () { abrir(i); });
+        $rejilla.append($t);
+      });
+    }
+
+    $('.filtros button').on('click', function () {
+      if ($(this).hasClass('activo')) return;
+      $('.filtros button').removeClass('activo');
+      $(this).addClass('activo');
+      var categoria = $(this).data('filtro');
+      $('.proyectos').stop(true, true).hide();
+      pintar(categoria);
+      $('.proyectos').fadeIn(300);
+    });
+    pintar($('.filtros button.activo').data('filtro'));
+
+    function verArchivo(n) {
+      var p = visibles[indice], ruta = archivosDe(p)[n], id = idYoutube(ruta);
+      var $e = !ruta ? pendiente()
+        : id ? reproductor(id, p.titulo, '&autoplay=1')
+        : $('<img>').attr({ src: ruta, alt: p.titulo });
+      $('.escenario').empty().append($e);
+      $('.miniaturas button').removeClass('activo').eq(n).addClass('activo');
+    }
+
+    function cargar(i) {
+      indice = (i + visibles.length) % visibles.length;
+      var p = visibles[indice];
+      var archivos = archivosDe(p);
+
+      $('#v-titulo').text(p.titulo);
+
+      var $minis = $('.miniaturas').empty().prop('hidden', archivos.length < 2);
+      $.each(archivos, function (n, ruta) {
+        $('<button type="button">').attr('aria-label', 'File ' + (n + 1))
+          .append(vistaPrevia(ruta, ''))
+          .on('click', function () { verArchivo(n); })
+          .appendTo($minis);
+      });
+
+      $('.descripcion').text(p.descripcion || '').prop('hidden', !p.descripcion);
+
+      var $et = $('.etiquetas').empty().prop('hidden', !(p.programas || []).length);
+      $.each(p.programas || [], function (_, nombre) { $et.append($('<li>').text(nombre)); });
+
+      $('.enlace').attr('href', p.enlace || null).prop('hidden', !p.enlace);
+      $('.ventana-pie').prop('hidden', visibles.length < 2);
+      verArchivo(0);
+    }
+
+    function abrir(i) {
+      cargar(i);
+      ventana.showModal();
+      $('body').addClass('bloqueado');
+    }
+
+    $('#ventana .cerrar').on('click', function () { ventana.close(); });
+    $('#ventana .ant').on('click', function () { cargar(indice - 1); });
+    $('#ventana .sig').on('click', function () { cargar(indice + 1); });
+    $(ventana).on('click', function (e) {       
+      var r = ventana.getBoundingClientRect();
+      if (e.target === ventana && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) ventana.close();
+    });
+    $(ventana).on('close', function () {       
+      $('.escenario').empty();                  
+      $('body').removeClass('bloqueado');
+    });
+    $(ventana).on('keydown', function (e) {
+      if (e.key === 'ArrowLeft') cargar(indice - 1);
+      if (e.key === 'ArrowRight') cargar(indice + 1);
+    });
+    // Al abrir un proyecto, se pausa el demo reel
+    $('.proyectos').on('click', '.marco', function () {
+      var marco = $('.reel iframe')[0];
+      if (marco) marco.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+    });
+
+    // 4) Formulario: validación sencilla
+    $('#form-contacto').on('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      var $msg = $('#mensaje-form');
+
+      $(this).find('input, textarea').each(function () {
+        var v = $.trim($(this).val());
+        var mal = !v || (this.type === 'email' && !/^\S+@\S+\.\S+$/.test(v));
+        $(this).toggleClass('error', mal);
+        if (mal) ok = false;
+      });
+
+      if (!ok) {
+        $msg.css('color', '#8d1f12').text('Please check the fields marked in red.');
+        return;
+      }
+      var asunto = 'Portfolio message from ' + $('#nombre').val();
+      var cuerpo = $('#mensaje').val() + '\n\nReply to: ' + $('#email').val();
+      window.location.href = 'mailto:smirandahernandez2003@gmail.com?subject=' +
+        encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+      $msg.css('color', '#1f5a2a').text('Your email app should open. Press send there to finish.');
+    });
+
+  });
+  </script>
+</body>
+</html>
